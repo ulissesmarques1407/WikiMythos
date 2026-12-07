@@ -1,14 +1,14 @@
-
 -- WikiMythos - consultas
--- [IMPLEMENTADA] son las consultas que se utilizarán rn la aplicación
--- ? = valor que pasa la aplicación (consulta preparada).
+-- ? = parámetro (consulta preparada)
 
 USE wikimythos;
 
 -- PANTALLA 1 - Personajes (búsqueda)
 
--- Q1.1 [IMPLEMENTADA] Buscar personajes con filtros opcionales.
--- Un filtro vacío se pasa como NULL y no limita el resultado.
+-- Q1.1 Se buscan personajes con filtros opcionales (implementada)
+-- Parámetros: nombre x3, tipo x2, región x2
+-- Un filtro vacío se pasa como NULL; no limita el resultado
+
 SELECT p.id_personaje, p.nombre_griego, p.nombre_latino, p.tipo, r.nombre AS region
 FROM personaje p
 LEFT JOIN region r ON r.id_region = p.id_region
@@ -17,49 +17,50 @@ WHERE (? IS NULL OR p.nombre_griego LIKE CONCAT('%', ?, '%') OR p.nombre_latino 
   AND (? IS NULL OR p.id_region = ?)
 ORDER BY p.nombre_griego;
 
--- Q1.2 [IMPLEMENTADA] Regiones para el desplegable "Región"
+-- Q1.2 Regiones para el desplegable "Región" (implementada)
 SELECT id_region, nombre
 FROM region
 ORDER BY nombre;
 
 -- PANTALLA 2 - Ficha de personaje
 -- Parámetro de todas las consultas: id_personaje
+-- (Q2.2, Q2.6 y Q2.7: dos veces)
 
--- Q2.1 [IMPLEMENTADA] Datos del personaje, con su región, pueblo y bando.
+-- Q2.1 Datos del personaje, con su región, pueblo y bando (implementada)
 SELECT p.nombre_griego, p.nombre_latino, p.tipo, p.genero, p.descripcion,
        r.nombre AS region, r.pueblo, r.bando
 FROM personaje p
 LEFT JOIN region r ON r.id_region = p.id_region
 WHERE p.id_personaje = ?;
 
--- Q2.2 [IMPLEMENTADA] ¿Es semidiós? Mortal con, como mínimo, un progenitor dios.
+-- Q2.2 ¿Es semidiós? Mortal con, como mínimo, un progenitor dios (implementada)
 SELECT (SELECT tipo FROM personaje WHERE id_personaje = ?) = 'mortal'
    AND EXISTS (SELECT 1
                FROM es_progenitor ep
                JOIN personaje pr ON pr.id_personaje = ep.id_progenitor
                WHERE ep.id_hijo = ? AND pr.tipo = 'dios') AS es_semidios;
 
--- Q2.3 [IMPLEMENTADA] Epítetos.
+-- Q2.3 Epítetos (implementada)
 SELECT original, en_espanol
 FROM epiteto
 WHERE id_personaje = ?
 ORDER BY original;
 
--- Q2.4 [IMPLEMENTADA] Progenitores.
+-- Q2.4 Progenitores (implementada)
 SELECT pr.id_personaje, pr.nombre_griego, pr.tipo
 FROM es_progenitor ep
 JOIN personaje pr ON pr.id_personaje = ep.id_progenitor
 WHERE ep.id_hijo = ?
 ORDER BY pr.nombre_griego;
 
--- Q2.5 [IMPLEMENTADA] Hijos.
+-- Q2.5 Hijos (implementada)
 SELECT h.id_personaje, h.nombre_griego, h.tipo
 FROM es_progenitor ep
 JOIN personaje h ON h.id_personaje = ep.id_hijo
 WHERE ep.id_progenitor = ?
 ORDER BY h.nombre_griego;
 
--- Q2.6 [IMPLEMENTADA] Colaboraciones, en los dos sentidos.
+-- Q2.6 Colaboraciones, en los dos sentidos (implementada)
 -- Parámetros: id_personaje, id_personaje
 SELECT 'ayuda a' AS relacion, b.nombre_griego AS otro
 FROM colabora c
@@ -72,7 +73,7 @@ JOIN personaje a ON a.id_personaje = c.id_colaborador
 WHERE c.id_beneficiario = ?
 ORDER BY relacion, otro;
 
--- Q2.7 [IMPLEMENTADA] Luchas. LUCHA es simétrica
+-- Q2.7 Luchas. LUCHA es simétrica (implementada)
 SELECT o.id_personaje, o.nombre_griego AS rival
 FROM lucha l
 JOIN personaje o ON o.id_personaje =
@@ -80,7 +81,7 @@ JOIN personaje o ON o.id_personaje =
 WHERE ? IN (l.id_personaje_a, l.id_personaje_b)
 ORDER BY o.nombre_griego;
 
--- Q2.8 [IMPLEMENTADA] Eventos en los que participa el personaje.
+-- Q2.8 Eventos en los que participa el personaje (implementada)
 SELECT e.id_evento, o.titulo AS obra, e.canto, e.titulo
 FROM participa pa
 JOIN evento e ON e.id_evento = pa.id_evento
@@ -88,10 +89,12 @@ JOIN obra o   ON o.id_obra = e.id_obra
 WHERE pa.id_personaje = ?
 ORDER BY o.id_obra, e.canto, e.id_evento;
 
--- Q3.1 [IMPLEMENTADA] Descendientes (consulta recursiva).
+-- PANTALLA 3 - Árbol genealógico
+
+-- Q3.1 Descendientes (consulta recursiva) (implementada)
 -- Devuelve cada vínculo progenitor -> hijo, con su nivel, para construir el TreeView.
--- El límite de nivel protege contra un ciclo en los datos.
--- Parámetro: id_personaje (la raíz del árbol)
+-- Parámetro: id_personaje (raíz del árbol)
+-- nivel < 10: freno contra ciclos
 WITH RECURSIVE arbol (id_progenitor, id_hijo, nivel) AS (
     SELECT id_progenitor, id_hijo, 1
     FROM es_progenitor
@@ -109,7 +112,7 @@ JOIN personaje pp ON pp.id_personaje = a.id_progenitor
 JOIN personaje ph ON ph.id_personaje = a.id_hijo
 ORDER BY a.nivel, progenitor, hijo;
 
--- Q3.2 [IMPLEMENTADA] Antepasados (consulta recursiva, en sentido contrario).
+-- Q3.2 Antepasados (consulta recursiva, en sentido contrario) (implementada)
 -- Parámetro: id_personaje
 WITH RECURSIVE arbol (id_hijo, id_progenitor, nivel) AS (
     SELECT id_hijo, id_progenitor, 1
@@ -128,7 +131,10 @@ JOIN personaje ph ON ph.id_personaje = a.id_hijo
 JOIN personaje pp ON pp.id_personaje = a.id_progenitor
 ORDER BY a.nivel, hijo, progenitor;
 
+-- PANTALLA 4 - Eventos
+
 -- Q4.1 Lista de eventos con filtros opcionales.
+-- Parámetros: obra x2, canto x2, tipo x2
 SELECT e.id_evento, o.titulo AS obra, e.canto, e.titulo, e.tipo, r.nombre AS region
 FROM evento e
 JOIN obra o        ON o.id_obra = e.id_obra
@@ -138,7 +144,7 @@ WHERE (? IS NULL OR e.id_obra = ?)
   AND (? IS NULL OR e.tipo = ?)
 ORDER BY o.id_obra, e.canto, e.id_evento;
 
--- Q4.2 [IMPLEMENTADA] Obras para el desplegable "Obra" (también pantalla 9).
+-- Q4.2 Obras para el desplegable "Obra" (también pantalla 9) (implementada)
 SELECT id_obra, titulo
 FROM obra
 ORDER BY id_obra;
@@ -179,11 +185,14 @@ ORDER BY nombre_griego;
 
 -- PANTALLA 7 - Administración
 
+-- Q7.1 Tabla de administración: Q1.1 con filtros NULL.
+
+-- Q7.2 Borrar un personaje (procedimiento, etapa 8)
 CALL sp_borrar_personaje(?);
 
 -- PANTALLA 8 - Formulario de personaje
 
--- Q8.1 Datos para editar: es la consulta Q2.1, más id_region.
+-- Q8.1 Datos para editar: como Q2.1, sin JOIN y con id_region.
 SELECT nombre_griego, nombre_latino, tipo, genero, descripcion, id_region
 FROM personaje
 WHERE id_personaje = ?;
@@ -201,12 +210,12 @@ WHERE id_personaje = ?;
 
 -- PANTALLA 9 - Formulario de evento
 
--- Q9.1 [IMPLEMENTADA] Personajes para la lista de participantes.
+-- Q9.1 Personajes para la lista de participantes (implementada)
 SELECT id_personaje, nombre_griego
 FROM personaje
 ORDER BY nombre_griego;
 
--- Q9.2 [IMPLEMENTADA] Alta de un evento con sus participantes, en UNA transacción.
+-- Q9.2 Alta de un evento con sus participantes, en UNA transacción (implementada)
 -- Si un INSERT falla, ROLLBACK
 START TRANSACTION;
 
@@ -238,20 +247,18 @@ ORDER BY nombre_griego;
 INSERT INTO es_progenitor (id_progenitor, id_hijo)
 VALUES (?, ?);
 
--- Q10.3 Registrar una colaboración; se implemente trigger pra verificación de tipos
+-- Q10.3 Registrar una colaboración; un trigger verifica los tipos (etapa 8)
 -- Parámetros: id_colaborador, id_beneficiario
 INSERT INTO colabora (id_colaborador, id_beneficiario)
 VALUES (?, ?);
 
--- Q10.4 Registrar una lucha. El procedimiento (etapa 8) ordena los dos id (R2).
+-- Q10.4 Registrar una lucha. El procedimiento (etapa 8) ordena los dos id 
 -- Parámetros: id_personaje_a, id_personaje_b (en cualquier orden)
 CALL sp_registrar_lucha(?, ?);
 
--- =====================================================
--- CONSULTAS ADICIONALES (para la defensa; sin pantalla propia)
--- =====================================================
+-- CONSULTAS ADICIONALES 
 
--- QA.1 Todos los semidioses (en la etapa 8 será la vista v_semidioses).
+-- QA.1 Todos los semidioses 
 SELECT DISTINCT h.nombre_griego AS semidios, pr.nombre_griego AS progenitor_divino
 FROM personaje h
 JOIN es_progenitor ep ON ep.id_hijo = h.id_personaje
