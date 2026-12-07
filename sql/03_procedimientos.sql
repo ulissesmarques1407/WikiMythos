@@ -57,7 +57,7 @@ BEGIN
     END IF;
 END//
 
--- PROCEDIMIENTOS
+-- PROCEDIMIENTOS..
 -- Q7.2 Borrar un personaje, en una transacción
 -- es_progenitor y lucha no tienen CASCADE (CHECK): se borran a mano
 CREATE PROCEDURE sp_borrar_personaje(IN p_id INT UNSIGNED)
