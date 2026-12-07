@@ -36,7 +36,7 @@ CREATE TABLE personaje (
     tipo           ENUM('dios', 'mortal', 'criatura') NOT NULL,
     genero         ENUM('masculino', 'femenino') NULL,
     descripcion    TEXT NULL,
-    id_region      INT UNSIGNED NULL,                    -- PERTsENECE
+    id_region      INT UNSIGNED NULL,                    -- PERTENECE
     CONSTRAINT pk_personaje PRIMARY KEY (id_personaje),
     CONSTRAINT fk_personaje_region FOREIGN KEY (id_region)
         REFERENCES region (id_region)
