@@ -1,0 +1,5 @@
+# Copia este archivo como db.properties y escribe tu contraseña.
+# db.properties no va al repositorio (.gitignore).
+db.url=jdbc:mysql://localhost:3306/wikimythos
+db.usuario=wikimythos
+db.contrasena=CAMBIAR

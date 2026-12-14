@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="wikimythos.controlador.ObrasController" spacing="10">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+    <TableView fx:id="tablaObras" prefHeight="200" prefWidth="330">
+        <columns>
+            <TableColumn fx:id="colId" text="Id" prefWidth="60"/>
+            <TableColumn fx:id="colTitulo" text="Título" prefWidth="250"/>
+        </columns>
+    </TableView>
+    <Label fx:id="lblEstado"/>
+</VBox>
