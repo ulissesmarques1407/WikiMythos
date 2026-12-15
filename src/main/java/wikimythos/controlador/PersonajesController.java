@@ -1,10 +1,14 @@
 package wikimythos.controlador;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -12,12 +16,14 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+import wikimythos.App;
 import wikimythos.modelo.Personaje;
 import wikimythos.modelo.PersonajeDAO;
 import wikimythos.modelo.Region;
 import wikimythos.modelo.RegionDAO;
 
-// Pantalla 1: búsqueda de personajes
+// pantalla 1: búsqueda de personajes
 public class PersonajesController {
 
     private static final String TODOS = "(todos)";
@@ -34,6 +40,7 @@ public class PersonajesController {
     @FXML private Button btnVerFicha;
     @FXML private Label lblEstado;
 
+
     private final PersonajeDAO personajeDAO = new PersonajeDAO();
     private final RegionDAO regionDAO = new RegionDAO();
 
@@ -47,9 +54,16 @@ public class PersonajesController {
         cmbTipo.setItems(FXCollections.observableArrayList(TODOS, "dios", "mortal", "criatura"));
         cmbTipo.getSelectionModel().selectFirst();
 
-        // "Ver ficha solo se activa con una fila seleccionada
+        // ver ficha solo se activa con una fila seleccionada
         btnVerFicha.disableProperty().bind(
                 tablaPersonajes.getSelectionModel().selectedItemProperty().isNull());
+
+        // doble clic en una fila = "Ver ficha"
+        tablaPersonajes.setOnMouseClicked(evento -> {
+            if (evento.getClickCount() == 2) {
+                verFicha();
+            }
+        });
 
         try {
             List<Region> regiones = regionDAO.listar();
@@ -62,7 +76,7 @@ public class PersonajesController {
         }
     }
 
-    // Botón buscar y tecla enter en campo nombre
+    // botón buscar y tecla enter en campo nombre
     @FXML
     private void buscar() {
         String nombre = txtNombre.getText().isBlank() ? null : txtNombre.getText().trim();
@@ -79,9 +93,32 @@ public class PersonajesController {
         }
     }
 
-    // Pantalla 2
+    // pantalla 2: abre la ficha en una ventana secundaria
+    // pantalla 2: abre la ficha en una ventana secundaria
     @FXML
     private void verFicha() {
-        lblEstado.setText("La ficha de personaje llega en la pantalla 2.");
+        Personaje seleccionado = tablaPersonajes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            return;
+        }
+        try {
+            FXMLLoader cargador = new FXMLLoader(App.class.getResource("vista/ficha.fxml"));
+            Parent raiz = cargador.load();
+            FichaController ficha = cargador.getController();
+            ficha.cargar(seleccionado.getId());
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Ficha: " + seleccionado.getNombreGriego());
+            ventana.setScene(new Scene(raiz));
+            ventana.setWidth(800);
+            ventana.setHeight(560);
+            ventana.setMinWidth(700);
+            ventana.setMinHeight(500);
+            ventana.initOwner(tablaPersonajes.getScene().getWindow());
+            ventana.show();
+            ventana.centerOnScreen();
+        } catch (IOException e) {
+            lblEstado.setText("No se puede abrir la ficha: " + e.getMessage());
+        }
     }
 }
