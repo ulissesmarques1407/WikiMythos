@@ -11,7 +11,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage ventana) throws IOException {
-        FXMLLoader cargador = new FXMLLoader(App.class.getResource("vista/obras.fxml"));
+        FXMLLoader cargador = new FXMLLoader(App.class.getResource("vista/principal.fxml"));
         ventana.setScene(new Scene(cargador.load()));
         ventana.setTitle("WikiMythos");
         ventana.show();
