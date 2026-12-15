@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<!-- Ventana principal: una pestaña por pantalla -->
+<TabPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+         tabClosingPolicy="UNAVAILABLE" prefWidth="720" prefHeight="480">
+    <tabs>
+        <Tab text="Personajes">
+            <fx:include source="personajes.fxml"/>
+        </Tab>
+        <Tab text="Eventos" disable="true">
+            <Label text="No disponible en esta versión"/>
+        </Tab>
+        <Tab text="Regiones" disable="true">
+            <Label text="No disponible en esta versión"/>
+        </Tab>
+    </tabs>
+</TabPane>
