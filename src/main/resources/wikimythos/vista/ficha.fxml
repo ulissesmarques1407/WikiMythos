@@ -12,7 +12,7 @@
 
 <!-- pantalla 2 venta secundaria de vista de personaje -->
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="wikimythos.controlador.FichaController" spacing="10" prefWidth="760">
+      fx:controller="wikimythos.controlador.FichaController" stylesheets="@estilos.css" spacing="10" prefWidth="760">
     <padding>
         <Insets top="10" right="10" bottom="10" left="10"/>
     </padding>

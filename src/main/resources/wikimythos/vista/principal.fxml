@@ -9,7 +9,7 @@
 
 <!-- una pestaña por pantalla y el modo administrador -->
 <StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-           fx:controller="wikimythos.controlador.PrincipalController"
+           fx:controller="wikimythos.controlador.PrincipalController" stylesheets="@estilos.css"
            prefWidth="760" prefHeight="480">
 
     <TabPane fx:id="pestanas" tabClosingPolicy="UNAVAILABLE">
