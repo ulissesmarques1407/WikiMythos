@@ -12,7 +12,7 @@
 
 <!-- Pantalla 3: árbol genealógico (ventana secundaria) -->
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="wikimythos.controlador.ArbolController" spacing="10">
+      fx:controller="wikimythos.controlador.ArbolController" stylesheets="@estilos.css" spacing="10">
     <padding>
         <Insets top="10" right="10" bottom="10" left="10"/>
     </padding>
