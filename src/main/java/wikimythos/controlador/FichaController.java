@@ -1,10 +1,14 @@
 package wikimythos.controlador;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -12,6 +16,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+import wikimythos.App;
 import wikimythos.modelo.Epiteto;
 import wikimythos.modelo.Evento;
 import wikimythos.modelo.EventoDAO;
@@ -38,6 +43,9 @@ public class FichaController {
     private final PersonajeDAO personajeDAO = new PersonajeDAO();
     private final EventoDAO eventoDAO = new EventoDAO();
 
+    private int idPersonaje;
+    private String nombre;
+
     @FXML
     private void initialize() {
         colObra.setCellValueFactory(new PropertyValueFactory<>("obra"));
@@ -45,7 +53,7 @@ public class FichaController {
         colEvento.setCellValueFactory(new PropertyValueFactory<>("titulo"));
     }
 
-    // La pantalla 1 llama a este método después de cargar el FXML
+    // la pantalla 1 llama a este método después de cargar el FXML
     public void cargar(int idPersonaje) {
         try {
             Personaje p = personajeDAO.buscarPorId(idPersonaje);
@@ -53,6 +61,8 @@ public class FichaController {
                 lblNombre.setText("No existe un personaje con ese id");
                 return;
             }
+            this.idPersonaje = idPersonaje;
+            this.nombre = p.getNombreGriego();
             boolean semidios = personajeDAO.esSemidios(idPersonaje);
 
             lblNombre.setText(p.getNombreGriego());
@@ -76,6 +86,30 @@ public class FichaController {
             tablaEventos.setItems(FXCollections.observableArrayList(eventoDAO.dePersonaje(idPersonaje)));
         } catch (SQLException e) {
             lblNombre.setText("Error de base de datos: " + e.getMessage());
+        }
+    }
+
+    // pantalla3 abre el árbol genealógico en otra ventana
+    @FXML
+    private void verArbol() {
+        try {
+            FXMLLoader cargador = new FXMLLoader(App.class.getResource("vista/arbol.fxml"));
+            Parent raiz = cargador.load();
+            ArbolController controlador = cargador.getController();
+            controlador.cargar(idPersonaje, nombre);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Árbol genealógico: " + nombre);
+            ventana.setScene(new Scene(raiz));
+            ventana.setWidth(420);
+            ventana.setHeight(520);
+            ventana.setMinWidth(350);
+            ventana.setMinHeight(400);
+            ventana.initOwner(lblNombre.getScene().getWindow());
+            ventana.show();
+            ventana.centerOnScreen();
+        } catch (IOException e) {
+            lblNombre.setText("No se puede abrir el árbol: " + e.getMessage());
         }
     }
 

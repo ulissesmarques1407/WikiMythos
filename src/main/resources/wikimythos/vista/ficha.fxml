@@ -63,7 +63,7 @@
     </HBox>
 
     <HBox spacing="10">
-        <Button fx:id="btnArbol" text="Ver árbol genealógico" disable="true"/>
+        <Button fx:id="btnArbol" text="Ver árbol genealógico" onAction="#verArbol"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button text="Cerrar" onAction="#cerrar" cancelButton="true"/>
     </HBox>
