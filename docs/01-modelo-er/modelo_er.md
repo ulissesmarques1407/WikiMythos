@@ -1,6 +1,6 @@
 # Modelo entidad-relación — WikiMythos
 
-![Modelo entidad-relación](modelo_er.png)
+![Modelo entidad-relación](WikiMythos.drawio.png)
 
 El archivo editable del diagrama es [`modelo_er.drawio`](modelo_er.drawio).
 
@@ -143,7 +143,7 @@ Indica la región de origen de un personaje: Aquiles pertenece a Ftía.
 
 ### LIDERA (1: N)
 
-Indica quién gobierna una región: Agamenón lidera Micenas y Príamo lidera Troya.
+Indica el jefe del pueblo de una región **en las obras**, no quién gobierna oficialmente: Agamenón lidera Micenas, Príamo lidera Troya y Aquiles lidera Ftía (no su padre Peleo, que es el rey).
 
 - Una región tiene **(0,1)** líder. Algunas regiones tienen dos jefes en la *Ilíada*, pero el modelo guarda solo el **líder principal**.
 - Un personaje lidera **(0,n)** regiones. Odiseo lidera Ítaca y las islas vecinas.
