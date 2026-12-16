@@ -1,8 +1,8 @@
 # Modelo relacional
 
-![Modelo relacional](modelo_relacional.png)
+![Modelo relacional](modelo_relacional.drawio.png)
 
-El diagrama se puede editar en el archivo `modelo_relacional.drawio`.
+El diagrama se hizo con draw.io; aquí se incluye la imagen exportada.
 
 La base de datos va a usar MySQL 8.
 
@@ -85,7 +85,7 @@ Todas las tablas usan utf8mb4, porque hay texto en griego. Los nombres van en mi
 | id_evento | INT UNSIGNED | PK |
 | titulo | VARCHAR(100) | |
 | canto | TINYINT UNSIGNED | Entre 1 y 24 |
-| descripcion | TEXT | Puede ser nulo |
+| descripcion | TEXT | Cita de la traducción de Segalá o descripción breve. Puede ser nulo |
 | tipo | ENUM con 14 valores: asamblea, combate, duelo, intervencion_divina, suplica, engano, viaje, naufragio, reconocimiento, banquete, funeral, sacrificio, profecia, otro  |
 | id_obra | INT UNSIGNED | FK a obra. No se puede borrar una obra que tiene eventos |
 | id_region | INT UNSIGNED | FK a region, puede ser nulo |
