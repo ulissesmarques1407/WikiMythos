@@ -1,21 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.StackPane?>
 
-<!-- Ventana principal: una pestaña por pantalla -->
-<TabPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-         tabClosingPolicy="UNAVAILABLE" prefWidth="720" prefHeight="480">
-    <tabs>
-        <Tab text="Personajes">
-            <fx:include source="personajes.fxml"/>
-        </Tab>
-        <Tab text="Eventos" disable="true">
-            <Label text="No disponible en esta versión"/>
-        </Tab>
-        <Tab text="Regiones" disable="true">
-            <Label text="No disponible en esta versión"/>
-        </Tab>
-    </tabs>
-</TabPane>
+<!-- una pestaña por pantalla y el modo administrador -->
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="wikimythos.controlador.PrincipalController"
+           prefWidth="760" prefHeight="480">
+
+    <TabPane fx:id="pestanas" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+            <Tab text="Personajes">
+                <fx:include source="personajes.fxml"/>
+            </Tab>
+            <Tab text="Eventos" disable="true">
+                <Label text="No disponible en esta versión"/>
+            </Tab>
+            <Tab text="Regiones" disable="true">
+                <Label text="No disponible en esta versión"/>
+            </Tab>
+            <Tab fx:id="tabAdmin" text="Administración">
+                <fx:include source="admin.fxml"/>
+            </Tab>
+        </tabs>
+    </TabPane>
+
+    <!-- arriba a la derecha, en la fila de las pestañas (wireframe) -->
+    <CheckBox fx:id="chkAdmin" text="Modo administrador" onAction="#cambiarModo"
+              StackPane.alignment="TOP_RIGHT">
+        <StackPane.margin>
+            <Insets top="5" right="10"/>
+        </StackPane.margin>
+    </CheckBox>
+</StackPane>
