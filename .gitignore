@@ -1,0 +1,21 @@
+# Configuración local con la contraseña de MySQL (nunca al repositorio)
+db.properties
+
+# Maven: archivos compilados
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Java
+*.class
+*.log
+hs_err_pid*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

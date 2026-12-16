@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Pantalla 3: árbol genealógico (ventana secundaria) -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="wikimythos.controlador.ArbolController" stylesheets="@estilos.css" spacing="10">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="grupoModo"/>
+    </fx:define>
+
+    <HBox spacing="15">
+        <Label text="Mostrar:" style="-fx-font-weight: bold;"/>
+        <RadioButton fx:id="rbDescendientes" text="Descendientes" toggleGroup="$grupoModo"
+                     selected="true" onAction="#mostrar"/>
+        <RadioButton fx:id="rbAntepasados" text="Antepasados" toggleGroup="$grupoModo"
+                     onAction="#mostrar"/>
+    </HBox>
+
+    <TreeView fx:id="arbol" VBox.vgrow="ALWAYS"/>
+
+    <HBox spacing="10">
+        <Label fx:id="lblEstado"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Cerrar" onAction="#cerrar" cancelButton="true"/>
+    </HBox>
+</VBox>

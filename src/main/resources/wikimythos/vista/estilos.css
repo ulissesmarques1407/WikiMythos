@@ -1,0 +1,41 @@
+
+/* Colores generales: JavaFX calcula los demás tonos a partir de estos */
+.root {
+    -fx-font-size: 13px;
+    -fx-base: #efe2cc;
+    -fx-background: #f7efe1;
+    -fx-control-inner-background: #fffaf2;
+    -fx-control-inner-background-alt: #f6ecdc;
+    -fx-accent: #b5532a;
+    -fx-focus-color: #b5532a;
+    -fx-faint-focus-color: #b5532a22;
+}
+
+/* botones */
+.button {
+    -fx-background-color: #b5532a;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-padding: 5 14 5 14;
+}
+.button:hover {
+    -fx-background-color: #9a4321;
+}
+
+/* cabeceras de tablas */
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #1f1a17;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #f4e9d8;
+    -fx-font-weight: bold;
+}
+
+/* pestaña activa */
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #b5532a;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: white;
+}
