@@ -69,8 +69,9 @@ public class Personaje {
         return bando;
     }
 
+    //así se distingue a cada personaje por su región, com los dos Áyax!!
     @Override
     public String toString() {
-        return nombreGriego;
+        return region == null ? nombreGriego : nombreGriego + " (" + region + ")";
     }
 }
